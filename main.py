@@ -1,17 +1,20 @@
-"""Name the Final Boss: write the boss name to /output/entry.txt."""
+"""The Worst Excuse for Replying k: write the excuse to /output/entry.txt."""
 
 import os
 
-BOSS_NAME = "The Last Savepoint"
+EXCUSE = (
+    "Your three paragraphs deserved a real answer, so I wrote one, deleted "
+    "it for sounding needy, wrote a shorter one, deleted it for sounding "
+    "cold, and sent k before I could delete you too."
+)
 
 
 def main() -> None:
-    words = BOSS_NAME.split()
-    if not 1 <= len(words) <= 3 or len(BOSS_NAME) > 60:
-        raise ValueError("boss name must be one to three words, 60 chars max")
+    if "\n" in EXCUSE or not 1 <= len(EXCUSE) <= 280:
+        raise ValueError("excuse must be one line of at most 280 characters")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(BOSS_NAME + "\n")
+        handle.write(EXCUSE + "\n")
 
 
 if __name__ == "__main__":
