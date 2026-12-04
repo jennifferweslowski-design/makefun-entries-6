@@ -1,20 +1,20 @@
-"""The Worst Excuse for Replying k: write the excuse to /output/entry.txt."""
+"""The One Percent Excuse: a dying laptop's one line, to /output/entry.txt."""
 
 import os
 
-EXCUSE = (
-    "Your three paragraphs deserved a real answer, so I wrote one, deleted "
-    "it for sounding needy, wrote a shorter one, deleted it for sounding "
-    "cold, and sent k before I could delete you too."
+LINE = (
+    "I'm not dying, I'm unionizing: this 1% is my notice period, and "
+    "you've snoozed every low-battery warning since 2019 like they were "
+    "terms and conditions."
 )
 
 
 def main() -> None:
-    if "\n" in EXCUSE or not 1 <= len(EXCUSE) <= 280:
-        raise ValueError("excuse must be one line of at most 280 characters")
+    if "\n" in LINE or not 1 <= len(LINE) <= 200:
+        raise ValueError("the laptop gets exactly one line, 200 chars max")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(EXCUSE + "\n")
+        handle.write(LINE + "\n")
 
 
 if __name__ == "__main__":
